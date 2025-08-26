@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <title>Praveen AI — Proxy Test</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body style="font-family:sans-serif;max-width:680px;margin:40px auto;">
+  <h1>Praveen AI — Proxy Test (v2)</h1>
+  <textarea id="prompt" rows="5" style="width:100%;">இது ஒரு test prompt!</textarea>
+  <br><br>
+  <button id="btn">Send</button>
+  <pre id="out"></pre>
+
+  <script>
+    const $ = (s) => document.querySelector(s);
+    $("#btn").onclick = async () => {
+      $("#out").textContent = "Loading...";
+      const input = $("#prompt").value || "Hello";
+      const r = await fetch("/api/ai", {
+        method: "POST",
+        headers: {"Content-Type":"application/json"},
+        body: JSON.stringify({ input })
+      });
+      const j = await r.json();
+      $("#out").textContent = JSON.stringify(j, null, 2);
+    };
+  </script>
+</body>
+</html>

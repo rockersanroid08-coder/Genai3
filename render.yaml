@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: praveen-ai-proxy
+    runtime: node
+    plan: free
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+    buildCommand: "npm ci || npm install && npm run render-build"
+    startCommand: "npm run render-start"
+    healthCheckPath: "/"
